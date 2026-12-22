@@ -1,0 +1,2 @@
+# Generative AI prompt
+Edit the supplied original PNG, not a new illustration. Change only explicitly named color regions according to the reference palette. Preserve exact canvas, crop, pose, silhouette, linework, facial features, eyes, teeth, highlights, shadows and transparent background. Do not add details or alter anatomy. Keep every related variant consistent. Return one image per original, with the original filename and dimensions. If a region is ambiguous, ask rather than guessing. Output is a candidate: validate against the source before importing.
