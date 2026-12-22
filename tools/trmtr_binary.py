@@ -42,9 +42,9 @@ def inspect(data):
     r=Reader(data); root,_=r.table(r.u(0)); result={}
     for m in r.vector(root[1]):
         fields,_=r.table(m); name=r.string(fields[0])
-        for p in r.vector(fields[7]):
+        for p in r.vector(fields[7]) if 7 in fields else []:
             f,end=r.table(p); param=r.string(f[0])
-            if not re.fullmatch(r'(?:BaseColor|ShadowingColor|EmissionColor)(?:Layer[0-9]+)?',param): continue
+            if not re.fullmatch(r'[A-Za-z0-9_]*Color[A-Za-z0-9_]*',param): continue
             off=f[1]
             if off%4 or off+16>end or f[0] in range(off,off+16): raise ValueError('invalid RGBA field')
             key=name+'/'+param
@@ -64,10 +64,10 @@ def patch(data,key,expected,rgb,sha256):
     return out
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('source',type=Path); p.add_argument('--plan',type=Path); p.add_argument('--output',type=Path); a=p.parse_args(); data=a.source.read_bytes()
+    p=argparse.ArgumentParser(); p.add_argument('source',type=Path); p.add_argument('--inspect',action='store_true'); p.add_argument('--plan',type=Path); p.add_argument('--output',type=Path); a=p.parse_args(); data=a.source.read_bytes()
     if a.plan:
         if not a.output: p.error('--output required')
         result=patch(data,**json.loads(a.plan.read_text()));
         with a.output.open('xb') as f: f.write(result)
-    else: print(json.dumps({'sha256':hashlib.sha256(data).hexdigest(),'size':len(data),'parameters':inspect(data)},indent=2))
+    else: print(json.dumps({'sha256':hashlib.sha256(data).hexdigest(),'size':len(data),'parameters':inspect(data),'plans':[dict(key=k,expected=v['rgba'],rgb=v['rgba'][:3],sha256=hashlib.sha256(data).hexdigest()) for k,v in inspect(data).items()]},indent=2))
 if __name__=='__main__': main()
