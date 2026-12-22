@@ -39,3 +39,9 @@ def test_hash(real):
 
 def test_truncated():
     with pytest.raises(ValueError): inspect(b'\xff'*4)
+
+
+def test_example(real):
+    import json
+    plan=json.loads(Path('examples/edit.json').read_text())
+    assert patch(real,**plan)!=real
