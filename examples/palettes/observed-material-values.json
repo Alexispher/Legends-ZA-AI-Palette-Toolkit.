@@ -1,0 +1,35 @@
+{
+  "status": "Recovered inspection values; exact form and final build association not established",
+  "observations": [
+    {
+      "material": "body_b",
+      "parameter": "BaseColorLayer3",
+      "rgba": [
+        0.738,
+        0.045018,
+        0.109315,
+        1
+      ]
+    },
+    {
+      "material": "body_a_00",
+      "parameter": "BaseColorLayer2",
+      "rgba": [
+        0.738,
+        0.045018,
+        0.109315,
+        1
+      ]
+    },
+    {
+      "material": "body_a_00",
+      "parameter": "BaseColorLayer3",
+      "rgba": [
+        0.71,
+        0.438146,
+        0.07242,
+        1
+      ]
+    }
+  ]
+}
