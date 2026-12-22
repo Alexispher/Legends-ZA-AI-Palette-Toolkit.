@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "description": "Illustrative semantic palette, not native TRMTR JSON or recovered exact material values",
+  "species": [
+    "pm0443",
+    "pm0444",
+    "pm0445"
+  ],
+  "variant": "rare",
+  "regions": {
+    "body": "#C91F36",
+    "chest": "#FFFFFF",
+    "lower_belly": "#F5CC25",
+    "forehead_star": "#F5CC25"
+  },
+  "protect": [
+    "eyes",
+    "teeth",
+    "alpha",
+    "silhouette"
+  ],
+  "native_layer_mapping": "must be inspected per material and form"
+}
