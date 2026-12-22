@@ -25,3 +25,14 @@ Material recoloring has been observed in-game on the Garchomp family including b
 
 ## License
 MIT applies to original project code and documentation only. No game assets, ROMs or keys are distributed. Unofficial fan project, not affiliated with Nintendo, Game Freak or The Pokémon Company.
+
+## Native material workflow (experimental)
+- [TRMTR conversion and JSON editing](docs/TRMTR-FORMAT.md)
+- [PowerShell examples](examples/README.md)
+- [Recovered material values](examples/palettes/observed-material-values.json)
+- [BNTX icon workflow](docs/BNTX-FORMAT.md)
+- [Game validation](docs/GAME-VALIDATION.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Material analysis prompt](prompts/material-analysis.md)
+
+New conversion, backup, JSON editing, comparison, icon validation and log inspection scripts are experimental and have not been run against the actual game files. Native BNTX editing, automated package installation, batch icon processing and complete regression tests remain pending.
