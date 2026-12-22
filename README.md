@@ -36,3 +36,12 @@ MIT applies to original project code and documentation only. No game assets, ROM
 - [Material analysis prompt](prompts/material-analysis.md)
 
 New conversion, backup, JSON editing, comparison, icon validation and log inspection scripts are experimental and have not been run against the actual game files. Native BNTX editing, automated package installation, batch icon processing and complete regression tests remain pending.
+
+## Tested local pipeline
+From repository root, install Python dependencies with `python -m pip install -r requirements.txt pytest`.
+1. Run `python tools/trmtr_binary.py "pokemon_rare.trmtr" --inspect`. Select a discovered plan and change only RGB; save as edit.json. examples/edit.json is specific to the debug Garchomp hash, not a universal palette. Never reuse offsets or hashes across files.
+2. Run `python tools/trmtr_binary.py pokemon_rare.trmtr --plan edit.json --output edited.trmtr`. Keep original untouched. Unsupported schema or mismatched hash must stop the process. Preview in Lumiose Toolkit.
+3. Export original PNG icons, prepare same-name RGBA candidates and grayscale masks. Run `python -m tools.batch_icons originals candidates masks validated_icons`. Import validated PNGs into matching shiny BNTX via Lumiose Toolkit. Run `python tools/bntx_validator.py imported.bntx` on each imported texture. Never substitute body texture references blindly.
+4. Export the mod with toolkit-generated index and metadata. Run `python -m tools.package_mod pokemon_rare.trmtr edit.json edited.trmtr toolkit_export new_mod` using the actual original rare filename. This stages one material and optional imported shiny BNTX, copies the original to backup, and records payload hashes. It does not generate or semantically validate the proprietary index. Keep backup and manifest outside the installed romfs. Never publish proprietary files.
+5. Test separately in emulator; disable conflicting mods and compare normal colors, shiny appearance, attacks and HUD. Do not claim other species or game compatibility without testing.
+Local tests: `ZA_FIXTURES=/mnt/data python -m pytest -q` (PowerShell: `$env:ZA_FIXTURES='/mnt/data'; python -m pytest -q`). Without fixtures, real-asset tests skip. CI runs asset-free tests. Packaging tests use real TRMTR and synthetic metadata, not a game-ready index.
